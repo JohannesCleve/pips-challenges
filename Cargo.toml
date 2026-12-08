@@ -1,0 +1,13 @@
+[workspace]
+members = ["challenges/*"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+# The Bevy challenges need only the parts of Bevy their tests use: the app,
+# entities and systems, time, transforms, keyboard input and states. No window
+# opens, so Bevy builds in a fraction of the time a whole game takes.
+[workspace.dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["std", "keyboard", "bevy_state"] }
